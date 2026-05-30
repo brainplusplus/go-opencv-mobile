@@ -1,6 +1,6 @@
 # Supported Platforms
 
-go-opencv ships prebuilt native libraries for six runtime targets, with a universal macOS dylib covering both Intel and Apple Silicon.
+go-opencv-mobile ships prebuilt native libraries for six runtime targets, with a universal macOS dylib covering both Intel and Apple Silicon.
 
 | # | GOOS | GOARCH | Native Library | Target Hardware |
 |---|------|--------|----------------|-----------------|

@@ -48,3 +48,4 @@ examples/output_*.png
 
 # Generated SDK notes
 sdk-notes.md
+.omx/

@@ -1,4 +1,4 @@
-# go-opencv ABI
+# go-opencv-mobile ABI
 
 Generated from `internal/contract.Modules`.
 

@@ -1,4 +1,4 @@
-module github.com/brainplusplus/go-opencv
+module github.com/brainplusplus/go-opencv-mobile
 
 go 1.24
 

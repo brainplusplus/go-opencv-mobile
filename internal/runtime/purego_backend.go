@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/brainplusplus/go-opencv/internal/abi"
+	"github.com/brainplusplus/go-opencv-mobile/internal/abi"
 	"github.com/ebitengine/purego"
 )
 

@@ -1,12 +1,12 @@
 # Interface Contract
 
-`references/go-wasmcv` is used as the initial interface seed for go-opencv.
+`references/go-wasmcv` is used as the initial interface seed for go-opencv-mobile.
 
-The reference is generated from WIT and models wasm guest modules importing OpenCV functions from a host. go-opencv uses the opposite execution direction: Go host calls an OpenCV wasm backend. Still, its resource and module vocabulary is useful.
+The reference is generated from WIT and models guest modules importing OpenCV functions from a host. go-opencv-mobile uses the inverse direction: Go host calls an OpenCV native backend via purego. Still, its resource and module vocabulary is useful.
 
 ## Mapping rules
 
-| wasmcv concept | go-opencv public API | go-opencv backend ABI |
+| wasmcv concept | go-opencv-mobile public API | go-opencv-mobile backend ABI |
 |---|---|---|
 | `cm.Resource` | opaque Go struct with `Close`/`Delete` | integer handle |
 | `cm.Result[..., T, ErrorResult]` | `(T, error)` | error code + out parameter/handle |
@@ -25,7 +25,7 @@ The reference is generated from WIT and models wasm guest modules importing Open
 
 ## Public API policy
 
-- Keep root package `github.com/brainplusplus/go-opencv` as user-facing library.
+- Keep root package `github.com/brainplusplus/go-opencv-mobile` as user-facing library.
 - Do not expose `go.bytecodealliance.org/cm` or WIT generated types publicly.
 - Prefer OpenCV.js-ish naming where useful, Go error returns everywhere.
 - Every owning object must have `Close() error`; OpenCV.js alias `Delete() error` may exist.
@@ -47,7 +47,7 @@ Examples:
 2. Normalize names and types for Go public API.
 3. Generate backend ABI symbol list.
 4. Generate Go host call wrappers.
-5. Implement C++ OpenCV wasm backend exports.
+5. Implement C++ OpenCV native backend exports.
 6. Add parity/golden tests per module.
 
 ## Generation

@@ -1,4 +1,4 @@
-// Command examples demonstrates go-opencv features against a sample image.
+// Command examples demonstrates go-opencv-mobile features against a sample image.
 //
 // Usage (from examples/):
 //
@@ -15,7 +15,7 @@ import (
 	"os"
 	"path/filepath"
 
-	opencv "github.com/brainplusplus/go-opencv"
+	opencv "github.com/brainplusplus/go-opencv-mobile"
 )
 
 func main() {
@@ -37,7 +37,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Println("=== go-opencv examples ===")
+	fmt.Println("=== go-opencv-mobile examples ===")
 	fmt.Printf("Library version: %s\n", opencv.Version)
 	fmt.Printf("Input image:      %s\n", *input)
 	fmt.Printf("Output directory: %s\n\n", *outputDir)

@@ -5,12 +5,12 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/brainplusplus/go-opencv/internal/contract"
+	"github.com/brainplusplus/go-opencv-mobile/internal/contract"
 )
 
 func RenderABIMarkdown(modules []contract.Module) string {
 	var b strings.Builder
-	b.WriteString("# go-opencv ABI\n\n")
+	b.WriteString("# go-opencv-mobile ABI\n\n")
 	b.WriteString("Generated from `internal/contract.Modules`.\n\n")
 	b.WriteString("| Module | Owner | API | Symbol | Stability |\n")
 	b.WriteString("|---|---|---|---|---|\n")

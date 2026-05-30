@@ -1,22 +1,17 @@
 # Backend ABI Runtime Contract
 
-Go host loads a wasm module with wazero. Backend module must export stable symbols listed in `docs/abi.md`.
+Go host loads a native shared library (DLL/SO/DYLIB) via purego. Backend library must export stable symbols listed in `docs/abi.md`.
 
 Required exports for current runnable host path:
 
-- `goopencv_mat_new(rows: i32, cols: i32, type: i32) -> i64`
-- `goopencv_mat_delete(handle: i64) -> i32`
-- `goopencv_mat_rows(handle: i64) -> i32`
-- `goopencv_mat_cols(handle: i64) -> i32`
-- `goopencv_mat_type(handle: i64) -> i32`
-- `goopencv_mat_clone(handle: i64) -> i64`
-- `goopencv_imgproc_cvt_color(src: i64, dst: i64, code: i32) -> i32`
-- `goopencv_imgproc_resize(src: i64, dst: i64, width: i32, height: i32) -> i32`
-
-Optional startup:
-
-- If `_initialize` is exported, Go host calls it once after instantiation.
-- WASI imports are supported through `wasi_snapshot_preview1`.
+- `goopencv_mat_new(rows: i32, cols: i32, type: i32) -> u64`
+- `goopencv_mat_delete(handle: u64) -> i32`
+- `goopencv_mat_rows(handle: u64) -> i32`
+- `goopencv_mat_cols(handle: u64) -> i32`
+- `goopencv_mat_type(handle: u64) -> i32`
+- `goopencv_mat_clone(handle: u64) -> u64`
+- `goopencv_imgproc_cvt_color(src: u64, dst: u64, code: i32) -> i32`
+- `goopencv_imgproc_resize(src: u64, dst: u64, width: i32, height: i32) -> i32`
 
 Error codes:
 
@@ -31,9 +26,9 @@ Error codes:
 
 Rules:
 
-- Handles are opaque `uint64` values from wasm backend.
+- Handles are opaque `uint64` values from native backend.
 - `0` handle is invalid/null.
 - Backend owns OpenCV object memory.
 - Go owns high-level wrapper lifecycle and calls delete once.
-- No C++ exception may cross wasm boundary; backend catches and returns error code.
-- Do not depend on Emscripten embind/emval imports.
+- Backend must export plain C linkage (`extern "C"`) functions.
+- No C++ exception may cross boundary; backend catches and returns error code.

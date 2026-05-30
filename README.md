@@ -1,7 +1,7 @@
-# go-opencv
+# go-opencv-mobile
 
 <p align="center">
-  <img src="assets/goopencv-logo.svg" alt="go-opencv logo" width="720">
+  <img src="assets/goopencv-logo.svg" alt="go-opencv-mobile logo" width="720">
 </p>
 
 <p align="center">
@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://pkg.go.dev/github.com/brainplusplus/go-opencv"><img src="https://pkg.go.dev/badge/github.com/brainplusplus/go-opencv.svg" alt="Go Reference"></a>
-  <a href="https://goreportcard.com/report/github.com/brainplusplus/go-opencv"><img src="https://goreportcard.com/badge/github.com/brainplusplus/go-opencv" alt="Go Report Card"></a>
+  <a href="https://pkg.go.dev/github.com/brainplusplus/go-opencv-mobile"><img src="https://pkg.go.dev/badge/github.com/brainplusplus/go-opencv-mobile.svg" alt="Go Reference"></a>
+  <a href="https://goreportcard.com/report/github.com/brainplusplus/go-opencv-mobile"><img src="https://goreportcard.com/badge/github.com/brainplusplus/go-opencv-mobile" alt="Go Report Card"></a>
 </p>
 
-`go-opencv` wraps real OpenCV in a prebuilt native backend and loads it at runtime through [purego](https://github.com/ebitengine/purego). Consumers stay on `CGO_ENABLED=0`, ship a normal Go binary, and still get OpenCV-backed image processing.
+`go-opencv-mobile` wraps real OpenCV in a prebuilt native backend and loads it at runtime through [purego](https://github.com/ebitengine/purego). Consumers stay on `CGO_ENABLED=0`, ship a normal Go binary, and still get OpenCV-backed image processing.
 
 The project uses [nihui/opencv-mobile](https://github.com/nihui/opencv-mobile) **4.13.0** as the upstream OpenCV distribution and embeds platform-specific native artifacts directly into the Go package.
 
@@ -45,13 +45,13 @@ More detail lives in [SUPPORTED_PLATFORMS.md](SUPPORTED_PLATFORMS.md).
 Add the module to your project:
 
 ```bash
-go get github.com/brainplusplus/go-opencv@v0.3.1
+go get github.com/brainplusplus/go-opencv-mobile@v0.3.1
 ```
 
 Then import it in your code:
 
 ```go
-import opencv "github.com/brainplusplus/go-opencv"
+import opencv "github.com/brainplusplus/go-opencv-mobile"
 ```
 
 There is no separate native runtime installation step for supported platforms. The package embeds the platform-appropriate backend and extracts it automatically on first use.
@@ -66,7 +66,7 @@ import (
 	"fmt"
 	"log"
 
-	opencv "github.com/brainplusplus/go-opencv"
+	opencv "github.com/brainplusplus/go-opencv-mobile"
 )
 
 func main() {
@@ -100,7 +100,7 @@ func main() {
 
 ## Examples
 
-The repository includes runnable examples in [examples](/D:/golang/go-opencv/examples).
+The repository includes runnable examples in [examples](examples/).
 
 From the repo root:
 

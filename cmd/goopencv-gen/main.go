@@ -6,8 +6,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/brainplusplus/go-opencv/internal/contract"
-	"github.com/brainplusplus/go-opencv/internal/generator"
+	"github.com/brainplusplus/go-opencv-mobile/internal/contract"
+	"github.com/brainplusplus/go-opencv-mobile/internal/generator"
 )
 
 func main() {

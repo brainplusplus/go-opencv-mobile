@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/brainplusplus/go-opencv/internal/contract"
+	"github.com/brainplusplus/go-opencv-mobile/internal/contract"
 )
 
 func TestRenderABIMarkdownIncludesStableSymbols(t *testing.T) {

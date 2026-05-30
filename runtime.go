@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"unsafe"
 
-	internalruntime "github.com/brainplusplus/go-opencv/internal/runtime"
+	internalruntime "github.com/brainplusplus/go-opencv-mobile/internal/runtime"
 )
 
 // Runtime owns a single OpenCV instance (native DLL) and all Mats.
@@ -222,7 +222,7 @@ func extractLib() (string, error) {
 		return "", fmt.Errorf("user cache dir: %w", err)
 	}
 
-	dir := filepath.Join(cacheDir, "go-opencv", Version)
+	dir := filepath.Join(cacheDir, "go-opencv-mobile", Version)
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		return "", fmt.Errorf("mkdir %s: %w", dir, err)
 	}

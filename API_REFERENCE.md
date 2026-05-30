@@ -1,4 +1,4 @@
-# API Reference — go-opencv
+# API Reference — go-opencv-mobile
 
 Complete mapping of all supported and unsupported functions, grouped by OpenCV module.
 

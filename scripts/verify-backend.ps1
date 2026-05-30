@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 
 <#
 .SYNOPSIS
-Verify go-opencv: Go tests + optional native backend check.
+Verify go-opencv-mobile: Go tests + optional native backend check.
 
 .DESCRIPTION
 Runs Go unit tests. If a native shared library is found in dist\,
